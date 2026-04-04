@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import re
 import requests
 from langdetect import detect, LangDetectException
 
@@ -60,6 +61,8 @@ def translate(text, target_lang, config):
         content = result['choices'][0].get('message', {}).get('content', '')
         if not content:
             raise TranslationError("Invalid API response: empty content")
-        return content.strip()
+        # Remove thinking tags like <think> and </>
+        content = re.sub(r'<think>.*?</think>', '', content, flags=re.DOTALL).strip()
+        return content
     except requests.RequestException as e:
         raise TranslationError(f"API request failed: {e}")
