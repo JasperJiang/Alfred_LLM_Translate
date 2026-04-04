@@ -10,10 +10,13 @@ def main(wf):
         wf.send_feedback()
         return
 
-    try:
-        config = load_config()
-    except Exception as e:
-        wf.add_item('Error', f'Failed to load config: {e}', valid=False)
+    config = load_config()
+    if config is None:
+        wf.add_item(
+            title='⚠️ 需要配置 API',
+            subtitle='请在 Alfred Workflow 设置中配置 LLMT_API_KEY 等环境变量',
+            valid=False
+        )
         wf.send_feedback()
         return
 

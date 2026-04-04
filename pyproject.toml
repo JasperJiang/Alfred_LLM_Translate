@@ -1,0 +1,20 @@
+[project]
+name = "alfred-llm-translate"
+version = "0.1.0"
+description = "Alfred Workflow for LLM-based translation"
+requires-python = ">=3.10"
+dependencies = [
+    "alfred-workflow>=1.39.0",
+    "langdetect>=1.0.9",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=8.0.0",
+]
