@@ -26,7 +26,8 @@ TRANSLATION_PROMPT = """你是一个翻译专家。请将以下内容翻译成{t
 
 原文：{text}
 
-只输出翻译结果，不要其他解释。"""
+只输出翻译结果，不要其他解释。
+如果输入的是单词，请同时输出该单词所有可能的含义（包括词性和中文释义），格式在一行内，例如：n. 单词；v. 说；n. 消息"""
 
 def translate(text, target_lang, config):
     """Translate text to target language using LLM API."""
