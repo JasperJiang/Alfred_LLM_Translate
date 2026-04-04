@@ -1,4 +1,8 @@
 # -*- coding: utf-8 -*-
+import sys
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 from workflow3 import Workflow3
 from translator import detect_language, translate, TranslationError
 from config_loader import load_config
