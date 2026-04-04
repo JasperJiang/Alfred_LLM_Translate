@@ -50,4 +50,15 @@ When running as Alfred Workflow, configure in Workflow Settings → Environment:
 1. Create new Workflow → Add Script Filter
 2. Keyword: `trans` (uncheck "with space")
 3. Script: `python3 translate.py "{query}"`
-4. Configure environment variables above
+4. Add **Run Script** Action after Script Filter
+   - Script: `python3 save_to_file.py "{query}"`
+   - Connect both Script Filter options to this Action
+5. Configure environment variables above
+
+## Files
+
+- `translate.py` - Main entry point, outputs Alfred JSON
+- `save_to_file.py` - Handles save/copy via Alfred post-action
+- `translator.py` - Translation logic + language detection
+- `config_loader.py` - Config loading (env vars + config.json)
+- `json_storage.py` - JSON file storage

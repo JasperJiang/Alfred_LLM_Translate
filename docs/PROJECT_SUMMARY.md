@@ -88,3 +88,17 @@ dependencies = [
 - Workflow 库已废弃，不影响主程序
 - 必须配置 API 环境变量才能正常使用
 - Keyword 建议设置并取消 "with space" 以避免实时搜索
+
+## 保存功能
+
+### save_to_file.py
+
+Alfred Run Script Action 使用的保存脚本，处理两种情况：
+
+- **第一个选项**（纯译文）：复制到剪贴板
+- **第二个选项**（原文|译文格式）：保存到 JSON 文件
+
+使用方式：
+1. 在 Script Filter 后添加 Run Script Action
+2. Script: `python3 save_to_file.py "{query}"`
+3. 将两个选项都连接到 Run Script
