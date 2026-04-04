@@ -2,6 +2,11 @@
 import requests
 from langdetect import detect, LangDetectException
 
+
+class TranslationError(Exception):
+    pass
+
+
 LANG_MAP = {
     'zh-cn': 'en',
     'zh-tw': 'en',
@@ -24,23 +29,37 @@ TRANSLATION_PROMPT = """你是一个翻译专家。请将以下内容翻译成{t
 
 def translate(text, target_lang, config):
     """Translate text to target language using LLM API."""
+    required_keys = ['api_base', 'api_key', 'model']
+    for key in required_keys:
+        if key not in config:
+            raise TranslationError(f"Missing required config key: {key}")
+
     target_map = {'en': 'English', 'zh': '中文'}
     prompt = TRANSLATION_PROMPT.format(
         target_lang=target_map.get(target_lang, '中文'),
         text=text
     )
 
-    response = requests.post(
-        f"{config['api_base']}/chat/completions",
-        headers={
-            "Authorization": f"Bearer {config['api_key']}",
-            "Content-Type": "application/json"
-        },
-        json={
-            "model": config['model'],
-            "messages": [{"role": "user", "content": prompt}]
-        },
-        timeout=30
-    )
-    response.raise_for_status()
-    return response.json()['choices'][0]['message']['content'].strip()
+    try:
+        response = requests.post(
+            f"{config['api_base']}/chat/completions",
+            headers={
+                "Authorization": f"Bearer {config['api_key']}",
+                "Content-Type": "application/json"
+            },
+            json={
+                "model": config['model'],
+                "messages": [{"role": "user", "content": prompt}]
+            },
+            timeout=30
+        )
+        response.raise_for_status()
+        result = response.json()
+        if 'choices' not in result or len(result['choices']) == 0:
+            raise TranslationError("Invalid API response: no choices")
+        content = result['choices'][0].get('message', {}).get('content', '')
+        if not content:
+            raise TranslationError("Invalid API response: empty content")
+        return content.strip()
+    except requests.RequestException as e:
+        raise TranslationError(f"API request failed: {e}")
