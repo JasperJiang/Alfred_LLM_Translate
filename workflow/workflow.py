@@ -31,7 +31,6 @@ import json
 import logging
 import logging.handlers
 import os
-import pickle
 import plistlib
 import re
 import shutil
