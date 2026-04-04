@@ -42,8 +42,14 @@ def main():
 
     arg = sys.argv[1]
 
+    # If no | separator, this is just the translated text (first item) - copy to clipboard instead
     if '|' not in arg:
-        print('Invalid format')
+        try:
+            import subprocess
+            subprocess.run(['pbcopy'], input=arg.strip(), text=True)
+            print(f'Copied: {arg.strip()[:50]}...')
+        except Exception as e:
+            print(f'Copy error: {e}')
         return
 
     original, translated = arg.split('|', 1)
