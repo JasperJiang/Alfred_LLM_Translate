@@ -63,18 +63,23 @@
 | `LLMT_MODEL` | `MiniMax-M2.7` |
 | `LLMT_JSON_OUTPUT_DIR` | `~/Documents/Translations` |
 
-### 6. 放置脚本文件
+### 6. 部署脚本
 
-把以下文件放到同一个文件夹：
+使用 `deploy.sh` 一键部署到 Alfred workflow 目录：
 
+```bash
+# 1. 编辑 deploy.sh，设置 ALFRED_PATH 为你的 workflow 目录路径
+# 2. 运行部署脚本
+./deploy.sh
 ```
-├── translate.py
-├── save_to_file.py
-├── translator.py
-├── config_loader.py
-├── json_storage.py
-└── workflow/
-```
+
+部署脚本会：
+1. 检查 `ALFRED_PATH` 是否已配置
+2. 验证目标目录是否存在
+3. 复制所有必要文件
+4. 询问是否在目标目录执行 `uv sync` 安装依赖
+
+**提示**：`deploy.sh` 包含用户个人路径，已加入 `.gitignore`。如需提交到 git，可使用 `deploy.sh.example`（ALFRED_PATH 为空，执行时会报错提示配置）。
 
 ### 7. 安装依赖
 
@@ -137,6 +142,8 @@ python translate.py "hello"
 ├── config_loader.py       # 配置加载
 ├── json_storage.py        # JSON 存储
 ├── workflow/              # Alfred Workflow 库
+├── deploy.sh              # 部署脚本（gitignored）
+├── deploy.sh.example      # 部署脚本模板
 ├── pyproject.toml         # uv 项目配置
 └── README.md
 ```

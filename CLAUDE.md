@@ -57,6 +57,21 @@ When running as Alfred Workflow, configure in Workflow Settings → Environment:
    - Connect both Script Filter options to this Action
 5. Configure environment variables above
 
+## Deployment
+
+```bash
+# Copy workflow files to Alfred directory
+./deploy.sh
+
+# The script will:
+# 1. Check if ALFRED_PATH is configured (edit deploy.sh to set it)
+# 2. Verify target directory exists
+# 3. Copy all necessary files
+# 4. Prompt to run uv sync in target directory
+
+# deploy.sh.example is the git-safe template with empty ALFRED_PATH
+```
+
 ## Files
 
 - `translate.py` - Main entry point, outputs Alfred JSON
@@ -64,3 +79,5 @@ When running as Alfred Workflow, configure in Workflow Settings → Environment:
 - `translator.py` - Translation logic + language detection
 - `config_loader.py` - Config loading (env vars + config.json)
 - `json_storage.py` - JSON file storage
+- `deploy.sh` - Deployment script (gitignored, contains user-specific path)
+- `deploy.sh.example` - Deployment script template (can be committed)

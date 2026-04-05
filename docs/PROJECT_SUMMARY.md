@@ -83,6 +83,7 @@ dependencies = [
 6. **兼容性修复**：修复 Python 3 兼容问题
 7. **配置优化**：改用 Alfred 环境变量
 8. **OpenAI SDK**：替换 requests 为 openai 包，prompt 增加"不要思考"指令
+9. **部署脚本**：添加 deploy.sh 用于复制文件到 Alfred workflow 目录，deploy.sh.example 作为模板，执行前会检查 ALFRED_PATH 是否已配置
 
 ## 注意事项
 
