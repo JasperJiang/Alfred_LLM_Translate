@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import re
-import requests
+from openai import OpenAI
 from langdetect import detect, LangDetectException
 
 
@@ -14,6 +14,7 @@ LANG_MAP = {
     'en': 'zh',
 }
 
+
 def detect_language(text):
     """Detect language and return target language for translation."""
     try:
@@ -22,12 +23,13 @@ def detect_language(text):
     except LangDetectException:
         return 'zh'
 
-TRANSLATION_PROMPT = """你是一个翻译专家。请将以下内容翻译成{target_lang}。
+
+TRANSLATION_PROMPT = """你是一个专业的翻译助手。请将下面的内容翻译成{target_lang}。
 
 原文：{text}
 
-只输出翻译结果，不要其他解释。
-如果输入的是单词，请同时输出该单词所有可能的含义（包括词性和中文释义），格式在一行内，例如：n. 单词；v. 说；n. 消息"""
+请直接给出翻译结果，不要思考过程，不要解释，直接输出翻译后的内容。"""
+
 
 def translate(text, target_lang, config):
     """Translate text to target language using LLM API."""
@@ -43,27 +45,25 @@ def translate(text, target_lang, config):
     )
 
     try:
-        response = requests.post(
-            f"{config['api_base']}/chat/completions",
-            headers={
-                "Authorization": f"Bearer {config['api_key']}",
-                "Content-Type": "application/json"
-            },
-            json={
-                "model": config['model'],
-                "messages": [{"role": "user", "content": prompt}]
-            },
+        client = OpenAI(
+            api_key=config['api_key'],
+            base_url=config['api_base']
+        )
+        response = client.chat.completions.create(
+            model=config['model'],
+            messages=[{"role": "user", "content": prompt}],
             timeout=30
         )
-        response.raise_for_status()
-        result = response.json()
-        if 'choices' not in result or len(result['choices']) == 0:
+
+        if not response.choices or len(response.choices) == 0:
             raise TranslationError("Invalid API response: no choices")
-        content = result['choices'][0].get('message', {}).get('content', '')
+
+        content = response.choices[0].message.content
         if not content:
             raise TranslationError("Invalid API response: empty content")
+
         # Remove thinking tags like <think> and </>
         content = re.sub(r'<think>.*?</think>', '', content, flags=re.DOTALL).strip()
         return content
-    except requests.RequestException as e:
+    except Exception as e:
         raise TranslationError(f"API request failed: {e}")
