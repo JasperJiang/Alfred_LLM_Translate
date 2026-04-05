@@ -1,0 +1,6 @@
+{
+    "api_base": "https://api.minimaxi.com/v1",
+    "api_key": "your-api-key-here",
+    "model": "MiniMax-M2.7",
+    "json_output_dir": "./translations"
+}

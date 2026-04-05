@@ -69,7 +69,7 @@ content = re.sub(r'<think>.*?</think>', '', content, flags=re.DOTALL).strip()
 ```toml
 dependencies = [
     "langdetect>=1.0.9",
-    "requests>=2.31.0",
+    "openai>=1.12.0",
 ]
 ```
 
@@ -82,6 +82,7 @@ dependencies = [
 5. **重写**：放弃 workflow 库，直接输出 JSON
 6. **兼容性修复**：修复 Python 3 兼容问题
 7. **配置优化**：改用 Alfred 环境变量
+8. **OpenAI SDK**：替换 requests 为 openai 包，prompt 增加"不要思考"指令
 
 ## 注意事项
 

@@ -26,7 +26,9 @@ python translate.py "hello"
 
 **Key Design Decisions:**
 - Does NOT use the deprecated `workflow/` library - outputs JSON directly to stdout
+- Uses `openai` SDK for API calls (replaces raw `requests`)
 - `translator.py` filters out `<think>` tags from LLM responses (for models like DeepSeek)
+- Translation prompt instructs model to skip thinking and return result directly
 - Configuration uses `LLMT_` prefix for environment variables to avoid conflicts
 
 **Language Detection Logic (LANG_MAP in translator.py):**
