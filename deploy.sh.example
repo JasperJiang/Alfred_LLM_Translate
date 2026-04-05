@@ -31,4 +31,14 @@ cp pyproject.toml "$ALFRED_PATH/" && echo "已复制: pyproject.toml"
 # 复制 workflow 目录
 cp -r workflow/ "$ALFRED_PATH/" && echo "已复制: workflow/"
 
+echo ""
+echo "是否需要在目标目录执行 uv sync 安装依赖? [y/N]"
+read -r answer
+if [ "$answer" = "y" ] || [ "$answer" = "Y" ]; then
+    cd "$ALFRED_PATH" && uv sync
+    echo "依赖安装完成!"
+else
+    echo "已跳过依赖安装"
+fi
+
 echo "部署完成!"
